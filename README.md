@@ -1,1 +1,2 @@
-Estudiante: KEVIN PATRICIO CHAVEZ ARMAS - Carrera de Software, UTN
+Autor: NOMBRE APELLIDO
+Estudiante: NOMBRE APELLIDO - Carrera de Software, UTN
