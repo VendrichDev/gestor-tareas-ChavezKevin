@@ -58,6 +58,7 @@ static void AgregarTarea()
         }
 
         tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
+        Console.WriteLine($"Tarea agregada: {nombre} (prioridad {prioridad}).");
     }
 
     // ===== FUNCIONALIDAD 2: LISTAR TAREAS =====
