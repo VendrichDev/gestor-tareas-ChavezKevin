@@ -1,2 +1,2 @@
-Autor: NOMBRE APELLIDO
-Estudiante: NOMBRE APELLIDO - Carrera de Software, UTN
+Autor: Kevin Chavez
+Estudiante: Kevin Chavez - Carrera de Software, UTN
