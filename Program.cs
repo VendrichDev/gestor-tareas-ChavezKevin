@@ -48,13 +48,20 @@ class Program
     // ===== FUNCIONALIDAD 2: LISTAR TAREAS =====
     static void ListarTareas()
     {
+        if (tareas.Count == 0)
+        {
+            Console.WriteLine("No hay tareas registradas.");
+            return;
+        }
+
         var ordenadas = tareas
             .Select((tarea, indice) => (Dato: tarea, Numero: indice + 1))
             .OrderBy(x => x.Dato.Prioridad);
 
         foreach (var fila in ordenadas)
         {
-            Console.WriteLine($"{fila.Numero}. (P{fila.Dato.Prioridad}) {fila.Dato.Nombre}");
+            string estado = fila.Dato.Hecha ? "[x]" : "[ ]";
+            Console.WriteLine($"{fila.Numero}. {estado} (P{fila.Dato.Prioridad}) {fila.Dato.Nombre}");
         }
     }
 
