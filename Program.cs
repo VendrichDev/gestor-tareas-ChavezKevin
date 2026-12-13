@@ -84,9 +84,29 @@ static void AgregarTarea()
     // ===== FUNCIONALIDAD 3: MARCAR COMO HECHA =====
     static void MarcarHecha()
     {
-        Console.WriteLine("Pendiente de implementar.");
-    }
+        if (tareas.Count == 0)
+        {
+            Console.WriteLine("No hay tareas para marcar.");
+            return;
+        }
 
+        Console.Write("Numero de la tarea: ");
+        if (!int.TryParse(Console.ReadLine(), out int numero) || numero < 1 || numero > tareas.Count)
+        {
+            Console.WriteLine("Numero de tarea no valido.");
+            return;
+        }
+
+        var tarea = tareas[numero - 1];
+        if (tarea.Hecha)
+        {
+            Console.WriteLine("Esa tarea ya estaba marcada como hecha.");
+            return;
+        }
+
+        tarea.Hecha = true;
+        Console.WriteLine($"Tarea marcada como hecha: {tarea.Nombre}");
+    }
     // ===== FUNCIONALIDAD 4: ELIMINAR TAREA =====
     static void EliminarTarea()
     {
