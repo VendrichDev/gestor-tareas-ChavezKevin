@@ -55,10 +55,14 @@ class Program
     static void MarcarHecha()
     {
         Console.Write("Numero de la tarea: ");
-        int numero = int.Parse(Console.ReadLine() ?? "0");
+        if (!int.TryParse(Console.ReadLine(), out int numero) || numero < 1 || numero > tareas.Count)
+        {
+            Console.WriteLine("Numero de tarea no valido.");
+            return;
+        }
+
         tareas[numero - 1].Hecha = true;
     }
-
     // ===== FUNCIONALIDAD 4: ELIMINAR TAREA =====
     static void EliminarTarea()
     {
