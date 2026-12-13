@@ -54,7 +54,9 @@ class Program
     // ===== FUNCIONALIDAD 3: MARCAR COMO HECHA =====
     static void MarcarHecha()
     {
-        Console.WriteLine("Pendiente de implementar.");
+        Console.Write("Numero de la tarea: ");
+        int numero = int.Parse(Console.ReadLine() ?? "0");
+        tareas[numero - 1].Hecha = true;
     }
 
     // ===== FUNCIONALIDAD 4: ELIMINAR TAREA =====
