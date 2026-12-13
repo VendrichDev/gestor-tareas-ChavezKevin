@@ -1,1 +1,2 @@
-Autor: Kevin Patricio Chávez Armas
+Autor: NOMBRE APELLIDO
+Estudiante: NOMBRE APELLIDO - Carrera de Software, UTN
