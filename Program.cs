@@ -48,9 +48,13 @@ class Program
     // ===== FUNCIONALIDAD 2: LISTAR TAREAS =====
     static void ListarTareas()
     {
-        foreach (var tarea in tareas)
+        var ordenadas = tareas
+            .Select((tarea, indice) => (Dato: tarea, Numero: indice + 1))
+            .OrderBy(x => x.Dato.Prioridad);
+
+        foreach (var fila in ordenadas)
         {
-            Console.WriteLine($"- {tarea.Nombre} (prioridad {tarea.Prioridad})");
+            Console.WriteLine($"{fila.Numero}. (P{fila.Dato.Prioridad}) {fila.Dato.Nombre}");
         }
     }
 
