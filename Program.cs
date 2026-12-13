@@ -48,7 +48,10 @@ class Program
     // ===== FUNCIONALIDAD 2: LISTAR TAREAS =====
     static void ListarTareas()
     {
-        Console.WriteLine("Pendiente de implementar.");
+        foreach (var tarea in tareas)
+        {
+            Console.WriteLine($"- {tarea.Nombre} (prioridad {tarea.Prioridad})");
+        }
     }
 
     // ===== FUNCIONALIDAD 3: MARCAR COMO HECHA =====
