@@ -60,6 +60,12 @@ class Program
     // ===== FUNCIONALIDAD 4: ELIMINAR TAREA =====
     static void EliminarTarea()
     {
+        if (tareas.Count == 0)
+        {
+            Console.WriteLine("No hay tareas para eliminar.");
+            return;
+        }
+
         Console.Write("Numero de la tarea a eliminar: ");
         if (!int.TryParse(Console.ReadLine(), out int numero) || numero < 1 || numero > tareas.Count)
         {
@@ -67,6 +73,8 @@ class Program
             return;
         }
 
+        var tarea = tareas[numero - 1];
         tareas.RemoveAt(numero - 1);
+        Console.WriteLine($"Tarea eliminada: {tarea.Nombre}");
     }
 }
