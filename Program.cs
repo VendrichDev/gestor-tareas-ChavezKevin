@@ -42,7 +42,11 @@ class Program
     // ===== FUNCIONALIDAD 1: AGREGAR TAREA =====
     static void AgregarTarea()
     {
-        Console.WriteLine("Pendiente de implementar.");
+        Console.Write("Nombre de la tarea: ");
+        string nombre = Console.ReadLine() ?? "";
+        Console.Write("Prioridad (1 a 3): ");
+        int prioridad = int.Parse(Console.ReadLine() ?? "1");
+        tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
     }
 
     // ===== FUNCIONALIDAD 2: LISTAR TAREAS =====
