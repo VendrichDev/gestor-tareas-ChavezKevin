@@ -61,7 +61,12 @@ class Program
     static void EliminarTarea()
     {
         Console.Write("Numero de la tarea a eliminar: ");
-        int numero = int.Parse(Console.ReadLine() ?? "0");
+        if (!int.TryParse(Console.ReadLine(), out int numero) || numero < 1 || numero > tareas.Count)
+        {
+            Console.WriteLine("Numero de tarea no valido.");
+            return;
+        }
+
         tareas.RemoveAt(numero - 1);
     }
 }
