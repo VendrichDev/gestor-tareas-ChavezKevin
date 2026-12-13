@@ -40,12 +40,23 @@ class Program
     }
 
     // ===== FUNCIONALIDAD 1: AGREGAR TAREA =====
-    static void AgregarTarea()
+static void AgregarTarea()
     {
         Console.Write("Nombre de la tarea: ");
-        string nombre = Console.ReadLine() ?? "";
+        string nombre = (Console.ReadLine() ?? "").Trim();
+        if (nombre == "")
+        {
+            Console.WriteLine("El nombre no puede estar vacio.");
+            return;
+        }
+
         Console.Write("Prioridad (1 a 3): ");
-        int prioridad = int.Parse(Console.ReadLine() ?? "1");
+        if (!int.TryParse(Console.ReadLine(), out int prioridad) || prioridad < 1 || prioridad > 3)
+        {
+            Console.WriteLine("La prioridad debe ser un numero entre 1 y 3.");
+            return;
+        }
+
         tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
     }
 
